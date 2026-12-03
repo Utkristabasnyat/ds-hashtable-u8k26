@@ -148,6 +148,51 @@ int main() {
                 break;
             }
 
+            case 5: {
+                string oldCode;
+                string newCode;
+                bool found = false;
+                bool exists = false;
+
+                cout << "Enter code to modify: ";
+                cin >> oldCode;
+
+                int oldIndex = gen_hash_index(oldCode);
+
+                for (string value : hash_table[oldIndex]) {
+                    if (value == oldCode) {
+                        found = true;
+                        break;
+                    }
+                }
+
+                if (!found) {
+                    cout << "Record not found." << endl;
+                } else {
+                    cout << "Enter new code: ";
+                    cin >> newCode;
+
+                    int newIndex = gen_hash_index(newCode);
+
+                    for (string value : hash_table[newIndex]) {
+                        if (value == newCode) {
+                            exists = true;
+                            break;
+                        }
+                    }
+
+                    if (exists) {
+                        cout << "New code already exists." << endl;
+                    } else {
+                        hash_table[oldIndex].remove(oldCode);
+                        hash_table[newIndex].push_back(newCode);
+                        cout << "Record modified successfully." << endl;
+                    }
+                }
+
+                break;
+            }
+
             case 6:
                 cout << "Exiting program." << endl;
                 break;
