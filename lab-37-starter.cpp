@@ -39,6 +39,22 @@ int main() {
     cout << "Total codes read: " << count << endl;
     cout << "Total hash indices: " << hash_table.size() << endl;
 
+    int displayed = 0;
+
+    for (auto entry : hash_table) {
+        if (displayed >= 100) {
+            break;
+        }
+
+        cout << "Hash index " << entry.first << ":" << endl;
+
+        for (string value : entry.second) {
+            cout << value << endl;
+        }
+
+        displayed++;
+    }
+
     return 0;
 }
 
