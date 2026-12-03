@@ -2,6 +2,8 @@
 #include <iostream>
 #include <fstream>
 #include <string>
+#include <map>
+#include <list>
 using namespace std;
 
 int gen_hash_index(string code) {
@@ -19,22 +21,23 @@ int main() {
     string code;
     int count = 0;
 
+    map<int, list<string>> hash_table;
+
     if (!inputFile) {
         cout << "Error opening file." << endl;
         return 1;
     }
 
     while (inputFile >> code) {
+        int index = gen_hash_index(code);
+        hash_table[index].push_back(code);
         count++;
     }
 
     inputFile.close();
 
     cout << "Total codes read: " << count << endl;
-
-    string test = "536B9DFC93AF";
-    cout << "Hash index of " << test << ": "
-         << gen_hash_index(test) << endl;
+    cout << "Total hash indices: " << hash_table.size() << endl;
 
     return 0;
 }
