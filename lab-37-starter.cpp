@@ -4,21 +4,20 @@
 #include <string>
 using namespace std;
 
-int sum_ascii(string code) {
+int gen_hash_index(string code) {
     int total = 0;
 
     for (char c : code) {
         total += (int)c;
     }
 
-    return total;
+    return total % 97;
 }
 
 int main() {
     ifstream inputFile("lab-37-data.txt");
     string code;
     int count = 0;
-    int grandTotal = 0;
 
     if (!inputFile) {
         cout << "Error opening file." << endl;
@@ -27,13 +26,15 @@ int main() {
 
     while (inputFile >> code) {
         count++;
-        grandTotal += sum_ascii(code);
     }
 
     inputFile.close();
 
     cout << "Total codes read: " << count << endl;
-    cout << "Grand total of ASCII values: " << grandTotal << endl;
+
+    string test = "536B9DFC93AF";
+    cout << "Hash index of " << test << ": "
+         << gen_hash_index(test) << endl;
 
     return 0;
 }
