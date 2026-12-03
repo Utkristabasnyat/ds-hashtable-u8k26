@@ -1,15 +1,22 @@
+
 #include <iostream>
+#include <string>
 using namespace std;
 
+int sum_ascii(string code) {
+    int total = 0;
+
+    for (char c : code) {
+        total += (int)c;
+    }
+
+    return total;
+}
 
 int main() {
-    char a = 'A';
-    cout << a << endl;
-    cout << (int) a << endl;
-    int b = 66;
-    cout << b << endl;
-    cout << (char) b << endl;
-    
+    string test = "ABC";
+
+    cout << "ASCII sum of " << test << ": " << sum_ascii(test) << endl;
 
     return 0;
 }
