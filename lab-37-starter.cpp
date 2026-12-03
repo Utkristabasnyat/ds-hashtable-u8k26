@@ -20,6 +20,7 @@ int main() {
     ifstream inputFile("lab-37-data.txt");
     string code;
     int count = 0;
+    int choice = 0;
 
     map<int, list<string>> hash_table;
 
@@ -37,23 +38,46 @@ int main() {
     inputFile.close();
 
     cout << "Total codes read: " << count << endl;
-    cout << "Total hash indices: " << hash_table.size() << endl;
 
-    int displayed = 0;
+    do {
+        cout << "\n===== Hash Table Menu =====" << endl;
+        cout << "1. Print first 100 entries" << endl;
+        cout << "2. Search for a key" << endl;
+        cout << "3. Add a key" << endl;
+        cout << "4. Remove a key" << endl;
+        cout << "5. Modify a key" << endl;
+        cout << "6. Exit" << endl;
+        cout << "Enter your choice: ";
+        cin >> choice;
 
-    for (auto entry : hash_table) {
-        if (displayed >= 100) {
-            break;
+        switch (choice) {
+            case 1: {
+                int displayed = 0;
+
+                for (auto entry : hash_table) {
+                    if (displayed >= 100) {
+                        break;
+                    }
+
+                    cout << "Hash index " << entry.first << ":" << endl;
+
+                    for (string value : entry.second) {
+                        cout << value << endl;
+                    }
+
+                    displayed++;
+                }
+                break;
+            }
+            case 6:
+                cout << "Exiting program." << endl;
+                break;
+            default:
+                cout << "Option not available yet." << endl;
+                break;
         }
 
-        cout << "Hash index " << entry.first << ":" << endl;
-
-        for (string value : entry.second) {
-            cout << value << endl;
-        }
-
-        displayed++;
-    }
+    } while (choice != 6);
 
     return 0;
 }
