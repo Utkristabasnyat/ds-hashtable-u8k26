@@ -18,6 +18,7 @@ int main() {
     ifstream inputFile("lab-37-data.txt");
     string code;
     int count = 0;
+    int grandTotal = 0;
 
     if (!inputFile) {
         cout << "Error opening file." << endl;
@@ -26,11 +27,13 @@ int main() {
 
     while (inputFile >> code) {
         count++;
+        grandTotal += sum_ascii(code);
     }
 
     inputFile.close();
 
     cout << "Total codes read: " << count << endl;
+    cout << "Grand total of ASCII values: " << grandTotal << endl;
 
     return 0;
 }
