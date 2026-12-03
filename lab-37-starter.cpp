@@ -67,11 +67,39 @@ int main() {
 
                     displayed++;
                 }
+
                 break;
             }
+
+            case 2: {
+                string searchCode;
+                bool found = false;
+
+                cout << "Enter code to search: ";
+                cin >> searchCode;
+
+                int index = gen_hash_index(searchCode);
+
+                for (string value : hash_table[index]) {
+                    if (value == searchCode) {
+                        found = true;
+                        break;
+                    }
+                }
+
+                if (found) {
+                    cout << "Record found." << endl;
+                } else {
+                    cout << "Record not found." << endl;
+                }
+
+                break;
+            }
+
             case 6:
                 cout << "Exiting program." << endl;
                 break;
+
             default:
                 cout << "Option not available yet." << endl;
                 break;
