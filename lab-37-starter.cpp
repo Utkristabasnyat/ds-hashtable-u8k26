@@ -96,6 +96,32 @@ int main() {
                 break;
             }
 
+            case 3: {
+                string newCode;
+                bool exists = false;
+
+                cout << "Enter code to add: ";
+                cin >> newCode;
+
+                int index = gen_hash_index(newCode);
+
+                for (string value : hash_table[index]) {
+                    if (value == newCode) {
+                        exists = true;
+                        break;
+                    }
+                }
+
+                if (exists) {
+                    cout << "Record already exists." << endl;
+                } else {
+                    hash_table[index].push_back(newCode);
+                    cout << "Record added successfully." << endl;
+                }
+
+                break;
+            }
+
             case 6:
                 cout << "Exiting program." << endl;
                 break;
