@@ -122,6 +122,32 @@ int main() {
                 break;
             }
 
+            case 4: {
+                string removeCode;
+                bool found = false;
+
+                cout << "Enter code to remove: ";
+                cin >> removeCode;
+
+                int index = gen_hash_index(removeCode);
+
+                for (string value : hash_table[index]) {
+                    if (value == removeCode) {
+                        found = true;
+                        break;
+                    }
+                }
+
+                if (found) {
+                    hash_table[index].remove(removeCode);
+                    cout << "Record removed successfully." << endl;
+                } else {
+                    cout << "Record not found." << endl;
+                }
+
+                break;
+            }
+
             case 6:
                 cout << "Exiting program." << endl;
                 break;
